@@ -1,79 +1,53 @@
-# Q2. Hospital Patient Management System (Moderate – 7 Marks)
-# Create a Python program to manage patient registration and consultation using
-# multithreading.
-# 1. Create a class named Patient with:
-# o Patient ID
-# o Patient Name
-# o Disease Name
-# 2. Create two threads:
-# o Registration Thread
-# o Consultation Thread
-# 3. The Registration Thread should display patient details.
-# 4. The Consultation Thread should display consultation status.
-# 5. Handle the following exceptions:
-# o Patient ID should be numeric.
-# o Patient Name should not be empty.
-# o Disease Name should not be empty.
+# Q1. Movie Ticket Booking System (Easy – 5 Marks)
+# Create a Python program for a movie ticket booking system.
+# 1. Accept the following details from the user:
+# o Customer Name
+# o Number of Tickets
+# o Ticket Price
+# 2. Calculate and display the total ticket cost.
+# 3. Handle the following errors using exception handling:
+# o Customer name should not be empty.
+# o Number of tickets should be greater than 0.
+# o Ticket price should be greater than 0.
+# o Invalid input type.
 
-import threading
-
-
-class Patient:
-    """Class to store patient details with validation."""
-
-    def __init__(self, patient_id, patient_name, disease_name):
-        # Validate Patient ID is numeric
-        if not str(patient_id).isdigit():
-            raise ValueError("Patient ID should be numeric.")
-        # Validate Patient Name is not empty
-        if not patient_name or not patient_name.strip():
-            raise ValueError("Patient Name should not be empty.")
-        # Validate Disease Name is not empty
-        if not disease_name or not disease_name.strip():
-            raise ValueError("Disease Name should not be empty.")
-
-        self.patient_id = int(patient_id)
-        self.patient_name = patient_name.strip()
-        self.disease_name = disease_name.strip()
-
-
-def registration_thread(patient):
-    """Thread 1: Displays patient registration details."""
-    print("\n[Registration Thread] Patient registered successfully.")
-    print(f"  Patient ID   : {patient.patient_id}")
-    print(f"  Patient Name : {patient.patient_name}")
-    print(f"  Disease Name : {patient.disease_name}")
-
-
-def consultation_thread(patient):
-    """Thread 2: Displays consultation status."""
-    print("\n[Consultation Thread] Consultation status:")
-    print(f"  Patient {patient.patient_name} (ID: {patient.patient_id}) "
-          f"is being consulted for {patient.disease_name}.")
-    print("  Status: Consultation in progress...")
-
-
-def main():
+def book_movie_ticket():
     try:
-        patient_id = input("Enter Patient ID: ").strip()
-        patient_name = input("Enter Patient Name: ").strip()
-        disease_name = input("Enter Disease Name: ").strip()
+        # Accept customer name
+        customer_name = input("Enter customer name: ").strip()
+        if not customer_name:
+            raise ValueError("Customer name should not be empty.")
 
-        # Create Patient object (validation happens in constructor)
-        patient = Patient(patient_id, patient_name, disease_name)
+        # Accept number of tickets
+        tickets_input = input("Enter number of tickets: ").strip()
+        try:
+            number_of_tickets = int(tickets_input)
+        except ValueError:
+            raise ValueError("Number of tickets must be a valid integer.")
 
-        # Create and start two threads
-        t1 = threading.Thread(target=registration_thread, args=(patient,))
-        t2 = threading.Thread(target=consultation_thread, args=(patient,))
+        if number_of_tickets <= 0:
+            raise ValueError("Number of tickets should be greater than 0.")
 
-        t1.start()
-        t2.start()
+        # Accept ticket price
+        price_input = input("Enter ticket price: ").strip()
+        try:
+            ticket_price = float(price_input)
+        except ValueError:
+            raise ValueError("Ticket price must be a valid number.")
 
-        # Wait for both threads to complete
-        t1.join()
-        t2.join()
+        if ticket_price <= 0:
+            raise ValueError("Ticket price should be greater than 0.")
 
-        print("\nAll threads completed.")
+        # Calculate total cost
+        total_cost = number_of_tickets * ticket_price
+
+        # Display booking summary
+        print("\n----- Booking Summary -----")
+        print(f"Customer Name     : {customer_name}")
+        print(f"Number of Tickets : {number_of_tickets}")
+        print(f"Ticket Price      : {ticket_price:.2f}")
+        print(f"Total Ticket Cost : {total_cost:.2f}")
+        print("---------------------------")
 
     except ValueError as e:
         print(f"Error: {e}")
@@ -82,4 +56,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    book_movie_ticket()
